@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#101513" />
+  <title>VÉU — Operações de Campo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="app">
+    <canvas id="game" aria-label="Jogo VÉU"></canvas>
+    <div class="grain"></div>
+    <section id="title-screen" class="screen visible">
+      <div class="title-lockup"><div class="mark">V<span>·</span></div><div class="eyebrow">REDE DE OPERAÇÕES AUTÔNOMAS</div><h1>VÉU</h1><p>O silêncio é uma ferramenta.</p></div>
+      <div class="title-bottom"><div class="version">PROTOCOLO 01 <i></i> ACESSO RESTRITO</div><button id="play-btn" class="primary">INICIAR OPERAÇÃO <span>↗</span></button></div>
+    </section>
+    <section id="hub-screen" class="screen">
+      <header class="topbar"><div class="brand"><b>V<span>·</span></b> <span>VÉU</span></div><div class="profile"><span class="rank">◆</span><div><small>OPERADOR</small><strong id="rank-label">Iniciado</strong></div></div><div class="money">◈ <span id="cash">420</span></div></header>
+      <div class="hub-content"><div class="hub-heading"><div class="eyebrow">BASE SEGURA / SETOR 04</div><h2>Planeje sua<br><em>próxima entrada.</em></h2><p>A rede está quieta. Por enquanto.</p></div>
+        <div class="hub-panels"><div class="panel mission-panel"><div class="panel-head"><span>01 / CONTRATOS ATIVOS</span><span class="live-dot">● AO VIVO</span></div><div id="contract-list"></div></div>
+        <div class="panel side-panel"><div class="panel-head"><span>02 / SEUS RECURSOS</span><span>◈</span></div><div class="resource-row"><div class="resource-icon">⌖</div><div><b>Armeiro</b><small>Equipamento essencial</small></div><span class="resource-tag">BÁSICO</span></div><div class="resource-row"><div class="resource-icon">⌂</div><div><b>Casa Segura</b><small>Localização desconhecida</small></div><span class="resource-tag">SEGURA</span></div><div class="prestige"><div><small>PRESTÍGIO</small><b id="prestige">0 <span>XP</span></b></div><div class="prestige-track"><span id="prestige-fill"></span></div><small id="prestige-note">Complete contratos para progredir</small></div></div></div>
+        <div class="hub-footer"><span>SELECIONE UM CONTRATO PARA CONTINUAR</span><span>⟶ REDE CRIPTOGRAFADA</span></div>
+      </div>
+    </section>
+    <section id="mission-hud" class="hud hidden"><div class="hud-top"><div class="mission-name"><small id="mission-number">CONTRATO 01 / 03</small><b id="mission-title">ARQUIVO DE MARÉ</b></div><div class="objective"><small>OBJETIVO</small><b id="objective-text">Localize o alvo</b></div><button id="pause-btn" class="icon-btn">Ⅱ</button></div>
+      <div class="suspicion"><div class="sus-label"><span>PERFIL DE SUSPEITA</span><b id="sus-text">INVISÍVEL</b></div><div class="sus-track"><i id="sus-fill"></i></div></div>
+      <div id="toast" class="toast"></div><div class="hint" id="hint"></div>
+      <div class="hud-bottom"><div class="inventory"><small>DISFARCE</small><b id="disguise-label">CIVIL</b><span>⇧ trocar</span></div><div class="mission-tip" id="mission-tip">Fique fora do campo de visão.</div><button id="extract-btn" class="extract hidden">EXTRAIR <span>↗</span></button></div>
+      <div class="mobile-controls"><div id="joystick" class="joystick"><div class="joy-ring"><div id="joy-knob"></div></div></div><div class="action-controls"><button data-action="crouch" class="touch-btn">⌄<small>AGACHAR</small></button><button data-action="run" class="touch-btn">»<small>CORRER</small></button><button data-action="interact" class="touch-btn interact">◎<small>USAR</small></button><button data-action="attack" class="touch-btn attack">✣<small>AÇÃO</small></button></div></div>
+    </section>
+    <section id="pause-screen" class="modal hidden"><div class="modal-card"><div class="eyebrow">OPERAÇÃO EM PAUSA</div><h2>Recomponha-se.</h2><p>O campo continua lá fora.</p><button id="resume-btn" class="primary">RETOMAR <span>↗</span></button><button id="abandon-btn" class="text-btn">ABANDONAR CONTRATO</button></div></section>
+    <section id="result-screen" class="modal hidden"><div class="modal-card result-card"><div id="result-icon" class="result-icon">✓</div><div class="eyebrow" id="result-eyebrow">CONTRATO CONCLUÍDO</div><h2 id="result-title">Sem deixar rastros.</h2><p id="result-copy">A rede reconhece seu trabalho.</p><div class="reward"><span>RECOMPENSA</span><b>◈ <i id="reward-value">260</i></b></div><button id="return-btn" class="primary">VOLTAR À BASE <span>↗</span></button></div></section>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
